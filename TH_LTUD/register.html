@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Đăng ký - Food Review Blog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fcebeb; /* Màu nền nhạt */
+        }
+
+        /* REGISTER LAYOUT - SỬ DỤNG HÌNH ẢNH NỀN */
+        .register-container {
+            max-width: 900px;
+            width: 90%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        /* Cột Hình ảnh (Sử dụng hình ảnh lớn) */
+        .register-visual {
+            background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc8be?w=800&h=800&fit=crop&q=80'); /* Thay đổi hình ảnh lớn */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .register-visual::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(78, 205, 196, 0.2); /* Lớp phủ nhẹ màu xanh */
+        }
+
+        /* Cột Form */
+        .register-form {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-form h1 {
+            color: #e76b5a;
+            margin-bottom: 5px;
+            font-size: 2em;
+        }
+
+        .register-form .muted {
+            color: #636e72;
+            margin-bottom: 30px;
+        }
+
+        /* Form elements */
+        .register-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e76b5a;
+        }
+
+        .btn {
+            background: #4ecdc4; /* Màu nút Đăng ký khác biệt */
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #39b5ae;
+        }
+
+        .small {
+            font-size: 0.9em;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .small a {
+            color: #e76b5a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .register-container {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            .register-visual {
+                height: 200px;
+            }
+            .register-form {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="register-visual">
+            </div>
+        <div class="register-form">
+            <h1>Tạo tài khoản</h1>
+            <p class="muted">Điền thông tin để đăng ký</p>
+            <form id="registerForm">
+                <input id="rname" placeholder="Họ tên" required="" type="text"/>
+                <input id="remail" placeholder="Email" required="" type="email"/>
+                <input id="rpassword" placeholder="Mật khẩu" required="" type="password"/>
+                <button class="btn" type="submit">Đăng ký</button>
+            </form>
+            <p class="small">Đã có tài khoản? <a href="index.html">Đăng nhập</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('rname').value;
+            const email = document.getElementById('remail').value;
+            const password = document.getElementById('rpassword').value;
+
+            if (name && email && password) {
+                // Giả lập logic đăng ký thành công
+                alert('Đăng ký thành công! Chuyển hướng đến Trang đăng nhập...');
+                window.location.href = 'index.html'; 
+            } else {
+                alert('Vui lòng điền đầy đủ thông tin để đăng ký.');
+            }
+        });
+    </script>
+</body>
+</html>

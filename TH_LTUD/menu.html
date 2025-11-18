@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Menu - Food Review Blog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fcebeb; 
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #e76b5a;
+        }
+
+        .brand-logo img {
+            height: 40px; 
+            margin-right: 10px;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-pill {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #636e72;
+            transition: background 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-pill.active, .nav-pill:hover {
+            background-color: #fcebeb;
+            color: #e76b5a;
+        }
+
+        .user-section .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e76b5a;
+        }
+
+        /* MENU PAGE HEADER */
+        .menu-page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .menu-page-header h2 {
+            font-size: 2.5em;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        .menu-page-header p {
+            color: #636e72;
+            font-size: 1.1em;
+        }
+
+        /* SEARCH & FILTERS */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .controls input {
+            flex-grow: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid #ddd;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .controls input:focus {
+            outline: none;
+            border-color: #e76b5a;
+            box-shadow: 0 0 0 3px rgba(231, 107, 90, 0.1);
+        }
+
+        .controls button {
+            background: #4ecdc4;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .controls button:hover {
+            background: #3bb8af;
+            transform: translateY(-2px);
+        }
+
+        .results-count {
+            padding: 0 10px;
+            margin-bottom: 20px;
+            color: #636e72;
+            font-size: 15px;
+        }
+
+        .results-count strong {
+            color: #e76b5a;
+        }
+
+        /* MENU GRID */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 10px;
+        }
+
+        .menu-item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(231, 107, 90, 0.2);
+            border-color: #e76b5a;
+        }
+
+        /* Product Image - Quan trọng để hiển thị ảnh đẹp */
+        .item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-details {
+            padding: 18px;
+        }
+
+        .item-details .category {
+            display: inline-block;
+            font-size: 0.85em;
+            color: #fff;
+            background: #4ecdc4;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+
+        .item-details h4 {
+            font-size: 1.3em;
+            color: #2d3436;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .item-details .description {
+            font-size: 0.9em;
+            color: #636e72;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .item-meta .price {
+            font-weight: 700;
+            color: #e76b5a;
+            font-size: 1.2em;
+        }
+
+        .item-meta .rating {
+            color: #ffc107;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .rating-number {
+            color: #636e72;
+            font-size: 0.9em;
+            margin-left: 4px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .modal-content select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .modal-content select:focus {
+            outline: none;
+            border-color: #e76b5a;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .modal-content button.apply {
+            background: #e76b5a;
+            color: white;
+        }
+
+        .modal-content button.apply:hover {
+            background: #d65a4a;
+        }
+
+        .modal-content button:not(.apply) {
+            background: #f5f5f5;
+            color: #636e72;
+        }
+
+        .modal-content button:not(.apply):hover {
+            background: #e8e8e8;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state h3 {
+            color: #636e72;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #b2bec3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-pills {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .menu-page-header h2 {
+                font-size: 2em;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .controls input {
+                min-width: 100%;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="brand-logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Food Icon"> 
+                Food Review Blog
+            </div>
+            <div class="nav-pills">
+                <a href="home.html" class="nav-pill">Trang chủ</a>
+                <a href="menu.html" class="nav-pill active">Sản phẩm</a>
+                <a href="notification.html" class="nav-pill">Thông báo</a>
+                <a href="profile.html" class="nav-pill">Hồ sơ</a>
+            </div>
+            <div class="user-section">
+                <img src="https://ui-avatars.com/api/?name=User&background=e76b5a&color=fff&size=40" alt="User Avatar" class="avatar">
+            </div>
+        </header>
+
+        <section class="menu-content">
+            <div class="menu-page-header">
+                <h2>🍽️ Thực đơn Món ăn</h2>
+                <p>Khám phá các món ăn được đánh giá cao nhất</p>
+            </div>
+            
+            <div class="controls">
+                <input id="searchInput" placeholder="🔍 Tìm kiếm món ăn..." type="text"/>
+                <button onclick="openFilterModal()">⚙️ Bộ lọc</button>
+            </div>
+
+            <div class="results-count" id="resultsCount">
+                Hiển thị <strong>8</strong> món ăn
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+            </div>
+        </section>
+    </div>
+
+    <!-- Filter Modal -->
+    <div class="modal" id="filterModal">
+        <div class="modal-content">
+            <h3>⚙️ Bộ lọc</h3>
+            <select id="categoryFilter">
+                <option value="">-- Tất cả Danh mục --</option>
+                <option value="Burger">🍔 Burger</option>
+                <option value="Pizza">🍕 Pizza</option>
+                <option value="Gà">🍗 Gà</option>
+                <option value="Salad">🥗 Salad</option>
+                <option value="Đồ uống">🥤 Đồ uống</option>
+                <option value="Tráng miệng">🍨 Tráng miệng</option>
+            </select>
+            <select id="ratingFilter">
+                <option value="">-- Tất cả Đánh giá --</option>
+                <option value="4.5">⭐ Từ 4.5 sao trở lên</option>
+                <option value="4">⭐ Từ 4.0 sao trở lên</option>
+                <option value="3.5">⭐ Từ 3.5 sao trở lên</option>
+                <option value="3">⭐ Từ 3.0 sao trở lên</option>
+            </select>
+            <button class="apply" onclick="applyFilters()">✓ Áp dụng</button>
+            <button onclick="clearFilters()">🔄 Xóa Bộ lọc</button>
+        </div>
+    </div>
+
+    <script>
+    // Dữ liệu món ăn với ảnh rõ ràng
+    const menuData = [
+        { 
+            id: 1, 
+            name: 'Burger Phô Mai Đặc Biệt', 
+            price: '69.000 VNĐ', 
+            category: 'Burger', 
+            rating: 4.8, 
+            description: 'Burger kẹp thịt bò Úc, phô mai cheddar tan chảy, rau xà lách tươi.', 
+            image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop' 
+        },
+        { 
+            id: 2, 
+            name: 'Pizza Pepperoni', 
+            price: '129.000 VNĐ', 
+            category: 'Pizza', 
+            rating: 4.9, 
+            description: 'Pizza Ý truyền thống với xúc xích Pepperoni cao cấp, phô mai mozzarella.', 
+            image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=400&fit=crop' 
+        },
+        { 
+            id: 3, 
+            name: 'Gà Rán Giòn Hàn Quốc', 
+            price: '85.000 VNĐ', 
+            category: 'Gà', 
+            rating: 4.7, 
+            description: 'Gà rán giòn rụm phong cách Hàn Quốc, sốt cay ngọt đặc trưng.', 
+            image: 'https://images.unsplash.com/photo-1562967914-608f82629710?w=600&h=400&fit=crop' 
+        },
+        { 
+            id: 4, 
+            name: 'Pizza Hải Sản', 
+            price: '149.000 VNĐ', 
+            category: 'Pizza', 
+            rating: 4.6, 
+            description: 'Pizza với tôm, mực, nghêu tươi ngon, sốt cà chua đặc biệt.', 
+            image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop' 
+        },
+        { 
+            id: 5, 
+            name: 'Burger Gà Giòn', 
+            price: '59.000 VNĐ', 
+            category: 'Burger', 
+            rating: 4.5, 
+            description: 'Burger với gà rán giòn, sốt mayonnaise, rau tươi.', 
+            image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&h=400&fit=crop' 
+        },
+        { 
+            id: 6, 
+            name: 'Salad Caesar', 
+            price: '55.000 VNĐ', 
+            category: 'Salad', 
+            rating: 4.3, 
+            description: 'Salad rau xà lách romaine, sốt Caesar, gà nướng, phô mai parmesan.', 
+            image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop' 
+        },
+        { 
+            id: 7, 
+            name: 'Nước Ép Cam Tươi', 
+            price: '35.000 VNĐ', 
+            category: 'Đồ uống', 
+            rating: 4.9, 
+            description: 'Nước ép cam tươi 100% không đường, giàu vitamin C.', 
+            image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&h=400&fit=crop' 
+        },
+        { 
+            id: 8, 
+            name: 'Kem Vani Dâu', 
+            price: '38.000 VNĐ', 
+            category: 'Tráng miệng', 
+            rating: 4.4, 
+            description: 'Kem vani mát lạnh, sốt dâu tây tươi ngọt ngào.', 
+            image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&h=400&fit=crop' 
+        }
+    ];
+
+    let currentFilters = { search: '', category: '', rating: '' };
+
+    function renderStars(rating) {
+        const fullStars = Math.floor(rating);
+        const halfStar = rating % 1 >= 0.5 ? 1 : 0;
+        const emptyStars = 5 - fullStars - halfStar;
+        return '★'.repeat(fullStars) + (halfStar ? '⯨' : '') + '☆'.repeat(emptyStars);
+    }
+
+    function renderMenuItems(items) {
+        const menuGrid = document.getElementById('menuGrid');
+        const resultsCount = document.getElementById('resultsCount');
+        menuGrid.innerHTML = '';
+        
+        // Update count
+        resultsCount.innerHTML = `Hiển thị <strong>${items.length}</strong> món ăn`;
+
+        if (items.length === 0) {
+            menuGrid.innerHTML = `
+                <div class="empty-state">
+                    <h3>😕 Không tìm thấy món ăn nào</h3>
+                    <p>Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+                </div>
+            `;
+            return;
+        }
+
+        items.forEach(item => {
+            const element = document.createElement('div');
+            element.className = 'menu-item';
+            element.setAttribute('onclick', `window.location.href='product.html?id=${item.id}'`);
+            
+            const starsDisplay = renderStars(item.rating);
+
+            element.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" class="item-image">
+                <div class="item-details">
+                    <span class="category">${item.category}</span>
+                    <h4>${item.name}</h4>
+                    <p class="description">${item.description}</p>
+                    <div class="item-meta">
+                        <span class="price">${item.price}</span>
+                        <span class="rating">${starsDisplay} <span class="rating-number">${item.rating}</span></span>
+                    </div>
+                </div>
+            `;
+            menuGrid.appendChild(element);
+        });
+    }
+
+    function filterItems() {
+        let filtered = menuData;
+
+        // Filter by search
+        if (currentFilters.search) {
+            const searchTerm = currentFilters.search.toLowerCase();
+            filtered = filtered.filter(item => 
+                item.name.toLowerCase().includes(searchTerm) || 
+                item.description.toLowerCase().includes(searchTerm) ||
+                item.category.toLowerCase().includes(searchTerm)
+            );
+        }
+
+        // Filter by category
+        if (currentFilters.category) {
+            filtered = filtered.filter(item => item.category === currentFilters.category);
+        }
+
+        // Filter by rating
+        if(currentFilters.rating) {
+            const minRating = parseFloat(currentFilters.rating);
+            filtered = filtered.filter(item => item.rating >= minRating);
+        }
+
+        renderMenuItems(filtered);
+    }
+
+    function openFilterModal() {
+        document.getElementById('filterModal').classList.add('active');
+    }
+
+    function closeFilterModal() {
+        document.getElementById('filterModal').classList.remove('active');
+    }
+
+    function applyFilters() {
+        currentFilters.category = document.getElementById('categoryFilter').value;
+        currentFilters.rating = document.getElementById('ratingFilter').value;
+        filterItems();
+        closeFilterModal();
+    }
+
+    function clearFilters() {
+        document.getElementById('categoryFilter').value = '';
+        document.getElementById('ratingFilter').value = '';
+        document.getElementById('searchInput').value = '';
+        currentFilters = { search: '', category: '', rating: '' };
+        filterItems();
+        closeFilterModal();
+    }
+
+    // Live search
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        currentFilters.search = e.target.value;
+        filterItems();
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('filterModal').addEventListener('click', (e) => {
+        if(e.target.id === 'filterModal') {
+            closeFilterModal();
+        }
+    });
+
+    // Initial render
+    document.addEventListener('DOMContentLoaded', () => {
+        renderMenuItems(menuData);
+    });
+    </script>
+
+</body>
+</html>

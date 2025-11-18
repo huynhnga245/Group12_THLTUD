@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Hồ sơ - Food Review Blog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fcebeb; /* Màu nền nhạt tương tự ảnh */
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #e76b5a;
+        }
+
+        .brand-logo img {
+            height: 30px; 
+            margin-right: 10px;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-pill {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #636e72;
+            transition: background 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-pill.active, .nav-pill:hover {
+            background-color: #fcebeb;
+            color: #e76b5a;
+        }
+
+        .user-section .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e76b5a;
+        }
+
+        /* PROFILE CONTENT */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #2d3436;
+            margin-bottom: 20px;
+            border-left: 5px solid #e76b5a;
+            padding-left: 10px;
+        }
+
+        .card {
+            background: #fdfdfd;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-card .avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #e76b5a;
+            margin-bottom: 15px;
+        }
+
+        .profile-card h3 {
+            margin-bottom: 5px;
+            color: #2d3436;
+        }
+
+        .profile-card p.muted {
+            color: #636e72;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .stats div {
+            flex: 1;
+        }
+
+        .stats span {
+            display: block;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #e76b5a;
+        }
+
+        .stats p {
+            font-size: 0.9em;
+            color: #636e72;
+        }
+        
+        .btn {
+            background: #4ecdc4;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.3s;
+            display: block;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #39b5ae;
+        }
+
+        /* Review History */
+        .review-history {
+            height: 100%;
+        }
+
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .review-meta strong {
+            color: #2d3436;
+        }
+
+        .review-meta .rating {
+            color: #ffe66d;
+            font-size: 1.1em;
+        }
+
+        .review-item p {
+            font-size: 0.9em;
+            color: #636e72;
+            margin-top: 5px;
+        }
+
+        /* Settings */
+        .settings-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .settings-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .settings-list li:last-child {
+            border-bottom: none;
+        }
+
+        .settings-list a {
+            text-decoration: none;
+            color: #2d3436;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .settings-list a:hover {
+            color: #e76b5a;
+        }
+
+        .logout-btn {
+            background: #ff6b6b;
+            margin-top: 20px;
+        }
+        .logout-btn:hover {
+            background: #e76b5a;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="brand-logo">
+                <img src="https://assets-global.website-files.com/603b573617320023a962a98f/606e98b0f4886e885c4974f1_burger.png" alt="Food Icon"> 
+                Food Review Blog
+            </div>
+            <div class="nav-pills">
+                <a href="home.html" class="nav-pill">Trang chủ</a>
+                <a href="menu.html" class="nav-pill">Sản phẩm</a>
+                <a href="notification.html" class="nav-pill">Thông báo</a>
+                <a href="profile.html" class="nav-pill active">Hồ sơ</a>
+            </div>
+            <div class="user-section">
+                <img src="https://ui-avatars.com/api/?name=User&background=random&color=fff&size=40" alt="User Avatar" class="avatar">
+            </div>
+        </header>
+
+        <h2 class="section-title" style="border-left: none; padding-left: 0;">Thông tin cá nhân</h2>
+
+        <div class="profile-layout">
+            
+            <div>
+                <section class="profile-card card">
+                    <img alt="user" class="avatar-large" src="https://ui-avatars.com/api/?name=Nguyen+Van+A&size=200&background=e76b5a&color=fff"/>
+                    <h3 id="userName">Nguyễn Văn A</h3>
+                    <p class="muted">nguyenvana@example.com</p>
+                    <div class="stats">
+                        <div>
+                            <span>56</span>
+                            <p>Đánh giá</p>
+                        </div>
+                        <div>
+                            <span>12</span>
+                            <p>Yêu thích</p>
+                        </div>
+                        <div>
+                            <span>180</span>
+                            <p>Điểm thưởng</p>
+                        </div>
+                    </div>
+                    <a class="btn" href="#">Chỉnh sửa Hồ sơ</a>
+                </section>
+                
+                <section class="settings card">
+                    <h3 style="margin-top: 0; color: #2d3436;">Cài đặt</h3>
+                    <ul class="settings-list">
+                        <li><a href="#">Thay đổi Mật khẩu</a></li>
+                        <li><a href="#">Quản lý Thông báo</a></li>
+                        <li><a href="#">Chính sách Riêng tư</a></li>
+                    </ul>
+                    <button class="btn logout-btn" onclick="window.location.href='index.html'">Đăng xuất</button>
+                </section>
+            </div>
+
+            <section class="review-history card">
+                <h3 class="section-title">Lịch sử đánh giá 📖</h3>
+                <div class="review-item">
+                    <div class="review-meta">
+                        <strong>Pizza Pepperoni</strong>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                    <p>Pizza rất ngon, phô mai béo ngậy và đế bánh giòn tan. Đặt hàng lần sau!</p>
+                    <p class="muted small" style="text-align: right;">10/11/2025</p>
+                </div>
+                <div class="review-item">
+                    <div class="review-meta">
+                        <strong>Kem Vani Dâu</strong>
+                        <span class="rating">★★★★☆</span>
+                    </div>
+                    <p>Kem ngon nhưng hơi ít sốt dâu, hy vọng lần sau sẽ được cải thiện.</p>
+                    <p class="muted small" style="text-align: right;">05/11/2025</p>
+                </div>
+                 <div class="review-item">
+                    <div class="review-meta">
+                        <strong>Burger Phô Mai</strong>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                    <p>Burger xuất sắc! Thịt bò mọng nước và rau tươi, xứng đáng 5 sao.</p>
+                    <p class="muted small" style="text-align: right;">01/11/2025</p>
+                </div>
+                <a class="btn" style="margin-top: 20px; background: #636e72;" href="#">Xem tất cả</a>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

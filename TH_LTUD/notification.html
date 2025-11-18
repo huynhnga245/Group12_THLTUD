@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Thông báo - Food Review Blog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fcebeb; /* Màu nền nhạt tương tự ảnh */
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #e76b5a;
+        }
+
+        .brand-logo img {
+            height: 30px; 
+            margin-right: 10px;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-pill {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #636e72;
+            transition: background 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-pill.active, .nav-pill:hover {
+            background-color: #fcebeb;
+            color: #e76b5a;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-section .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e76b5a;
+        }
+
+        /* NOTIFICATION CONTENT */
+        .notification-page-header {
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .notification-page-header h2 {
+            font-size: 2.5em;
+            color: #2d3436;
+            margin-bottom: 5px;
+        }
+
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .notification-item {
+            background: #fdfdfd;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid #e76b5a; /* Marker for unread */
+            transition: background 0.3s;
+        }
+
+        .notification-item.read {
+            border-left: 5px solid #4ecdc4; /* Marker for read */
+            background: #f8f8f8;
+        }
+        
+        .notification-item:hover {
+            background: #fcebeb;
+        }
+
+        .notification-item strong {
+            color: #e76b5a;
+        }
+
+        .notification-item p {
+            margin: 0;
+            color: #2d3436;
+        }
+
+        .notification-item .time-ago {
+            font-size: 0.8em;
+            color: #636e72;
+            margin-top: 5px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="brand-logo">
+                <img src="https://assets-global.website-files.com/603b573617320023a962a98f/606e98b0f4886e885c4974f1_burger.png" alt="Food Icon"> 
+                Food Review Blog
+            </div>
+            <div class="nav-pills">
+                <a href="home.html" class="nav-pill">Trang chủ</a>
+                <a href="menu.html" class="nav-pill">Sản phẩm</a>
+                <a href="notification.html" class="nav-pill active">Thông báo</a>
+                <a href="profile.html" class="nav-pill">Hồ sơ</a>
+            </div>
+            <div class="user-section">
+                <span class="welcome-text">Hi!</span>
+                <img src="https://ui-avatars.com/api/?name=User&background=random&color=fff&size=40" alt="User Avatar" class="avatar">
+            </div>
+        </header>
+
+        <section class="notification-content">
+            <div class="notification-page-header">
+                <h2>Thông báo</h2>
+                <p>Tin tức mới nhất từ hệ thống và người dùng</p>
+            </div>
+
+            <div class="notification-list">
+                <div class="notification-item">
+                    <p><strong>Khuyến mãi</strong> - Giảm 20% cho tất cả món Burger Phô Mai. Áp dụng ngay!</p>
+                    <span class="time-ago">15 phút trước</span>
+                </div>
+                <div class="notification-item">
+                    <p><strong>Chủ cửa hàng</strong> đã phản hồi đánh giá 5 sao của bạn về Pizza Pepperoni.</p>
+                    <span class="time-ago">2 giờ trước</span>
+                </div>
+                <div class="notification-item read">
+                    <p>Bạn đã nhận được **10 điểm thưởng** khi hoàn thành 5 đánh giá trong tuần.</p>
+                    <span class="time-ago">1 ngày trước</span>
+                </div>
+                <div class="notification-item read">
+                    <p>Đánh giá của bạn về Bánh mì cuốn cay đã được **Chấp thuận**.</p>
+                    <span class="time-ago">3 ngày trước</span>
+                </div>
+                <div class="notification-item read">
+                    <p>Chào mừng đến với Food Review Blog! Bắt đầu khám phá ngay.</p>
+                    <span class="time-ago">1 tuần trước</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

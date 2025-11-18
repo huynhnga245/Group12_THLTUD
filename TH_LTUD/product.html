@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Chi tiết sản phẩm - Food Review Blog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fcebeb;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #e76b5a;
+        }
+
+        .brand-logo img {
+            height: 40px; 
+            margin-right: 10px;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-pill {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #636e72;
+            transition: background 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-pill.active, .nav-pill:hover {
+            background-color: #fcebeb;
+            color: #e76b5a;
+        }
+
+        .user-section .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e76b5a;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #636e72;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #e76b5a;
+        }
+
+        /* PRODUCT DETAIL */
+        .product-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .product-image-section {
+            width: 100%;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+        
+        .product-image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 0 20px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #4ecdc4;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .product-details h2 {
+            font-size: 2.5em;
+            color: #2d3436;
+            margin-bottom: 15px;
+        }
+
+        .product-meta {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .product-meta .rating {
+            font-size: 1.3em;
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .product-meta .price {
+            font-size: 2em;
+            color: #e76b5a;
+            font-weight: 700;
+        }
+
+        .product-details p {
+            color: #636e72;
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+
+
+        /* REVIEW SECTION */
+        .review-section {
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .review-header h3 {
+            font-size: 1.8em;
+            color: #2d3436;
+        }
+
+        .btn-review {
+            background: #4ecdc4;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-review:hover {
+            background: #3bb8af;
+            transform: translateY(-2px);
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .review-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #4ecdc4;
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .review-meta strong {
+            font-size: 1.1em;
+            color: #2d3436;
+        }
+
+        .review-item .rating {
+            color: #ffc107;
+            font-size: 1.1em;
+        }
+
+        .review-item p {
+            margin: 5px 0 0 0;
+            color: #636e72;
+            line-height: 1.6;
+        }
+        
+        /* MODAL */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.3s, opacity 0.3s;
+        }
+
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #e76b5a;
+            text-align: center;
+            font-size: 1.5em;
+        }
+
+        .rating-selection {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .star-btn {
+            background: none;
+            border: none;
+            font-size: 2.5em;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0 5px;
+        }
+
+        .star-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .star-btn.active {
+            color: #ffc107;
+        }
+
+        .modal-content textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            resize: vertical;
+            min-height: 120px;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+        }
+
+        .modal-content textarea:focus {
+            outline: none;
+            border-color: #e76b5a;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #e76b5a, #ff8c69);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 107, 90, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-pills {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .product-details h2 {
+                font-size: 2em;
+            }
+
+            .product-image-section {
+                height: 300px;
+            }
+
+            .product-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="brand-logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Food Icon"> 
+                Food Review Blog
+            </div>
+            <div class="nav-pills">
+                <a href="home.html" class="nav-pill">Trang chủ</a>
+                <a href="menu.html" class="nav-pill active">Sản phẩm</a>
+                <a href="notification.html" class="nav-pill">Thông báo</a>
+                <a href="profile.html" class="nav-pill">Hồ sơ</a>
+            </div>
+            <div class="user-section">
+                <img src="https://ui-avatars.com/api/?name=User&background=e76b5a&color=fff&size=40" alt="User Avatar" class="avatar">
+            </div>
+        </header>
+
+        <a href="menu.html" class="back-link">← Quay lại menu</a>
+
+        <main class="product-content">
+            <div class="product-image-section">
+                <img alt="product image" id="productImage" src=""/>
+            </div>
+
+            <div class="product-details">
+                <span class="category-badge" id="productCategory">Pizza</span>
+                <h2 id="productName">Đang tải...</h2>
+                
+                <div class="product-meta">
+                    <span class="rating" id="productRating">★★★★★ (4.8)</span>
+                    <span class="price" id="productPrice">0 VNĐ</span>
+                </div>
+
+                <p id="productDescription">Đang tải thông tin sản phẩm...</p>
+            </div>
+        </main>
+
+        <section class="review-section">
+            <div class="review-header">
+                <h3>💬 Đánh giá của người dùng</h3>
+                <button class="btn-review" onclick="openReviewModal()">✍️ Viết đánh giá</button>
+            </div>
+            
+            <div class="review-list" id="reviewList">
+            </div>
+        </section>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <h3>✍️ Viết đánh giá của bạn</h3>
+            <div class="rating-selection">
+                <button class="star-btn active" onclick="selectRating(1)">★</button>
+                <button class="star-btn active" onclick="selectRating(2)">★</button>
+                <button class="star-btn active" onclick="selectRating(3)">★</button>
+                <button class="star-btn active" onclick="selectRating(4)">★</button>
+                <button class="star-btn active" onclick="selectRating(5)">★</button>
+            </div>
+            <textarea id="reviewText" placeholder="Chia sẻ cảm nhận của bạn về món ăn này..."></textarea>
+            <button class="submit-btn" onclick="submitReview()">Gửi đánh giá</button>
+        </div>
+    </div>
+
+    <script>
+    // CÙNG DỮ LIỆU VỚI MENU.HTML VÀ HOME.HTML
+    const productDatabase = {
+        1: { 
+            name: 'Burger Phô Mai Đặc Biệt', 
+            price: '69.000 VNĐ', 
+            category: 'Burger', 
+            rating: 4.8, 
+            description: 'Burger kẹp thịt bò Úc 100%, phô mai cheddar tan chảy, rau xà lách tươi giòn, cà chua tươi và sốt đặc biệt. Bánh mì nướng giòn thơm, thịt bò mọng nước được nướng vừa tới, kết hợp cùng phô mai béo ngậy tạo nên hương vị không thể chối từ.', 
+            image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=600&fit=crop' 
+        },
+        2: { 
+            name: 'Pizza Pepperoni', 
+            price: '129.000 VNĐ', 
+            category: 'Pizza', 
+            rating: 4.9, 
+            description: 'Pizza Ý truyền thống với xúc xích Pepperoni cao cấp nhập khẩu, phô mai mozzarella tươi, sốt cà chua đặc biệt. Đế pizza mỏng giòn được nướng trong lò đá cao nhiệt độ, tạo nên lớp vỏ ngoài giòn rụm nhưng bên trong vẫn mềm mại. Hương vị đậm đà, đúng chuẩn Ý.', 
+            image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800&h=600&fit=crop' 
+        },
+        3: { 
+            name: 'Gà Rán Giòn Hàn Quốc', 
+            price: '85.000 VNĐ', 
+            category: 'Gà', 
+            rating: 4.7, 
+            description: 'Gà rán giòn rụm phong cách Hàn Quốc với lớp bột chiên vàng ươm, thịt gà mềm mọng bên trong. Được tẩm ướp với hỗn hợp gia vị đặc trưng Hàn Quốc, rưới sốt cay ngọt đặc biệt. Món ăn đang hot nhất hiện nay, không thể bỏ qua!', 
+            image: 'https://images.unsplash.com/photo-1562967914-608f82629710?w=800&h=600&fit=crop' 
+        },
+        4: { 
+            name: 'Pizza Hải Sản', 
+            price: '149.000 VNĐ', 
+            category: 'Pizza', 
+            rating: 4.6, 
+            description: 'Pizza với tôm tươi, mực tươi, nghêu tươi sống và các loại hải sản cao cấp khác. Phô mai mozzarella, sốt cà chua đặc biệt, rải thêm oregano và húng quế tươi. Món pizza đặc biệt dành cho người yêu thích hương vị biển cả.', 
+            image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&h=600&fit=crop' 
+        },
+        5: { 
+            name: 'Burger Gà Giòn', 
+            price: '59.000 VNĐ', 
+            category: 'Burger', 
+            rating: 4.5, 
+            description: 'Burger với miếng gà rán giòn tan, sốt mayonnaise đặc biệt, rau xà lách tươi, cà chua và dưa chuột. Sự kết hợp hoàn hảo giữa gà rán giòn và các nguyên liệu tươi ngon, tạo nên món burger nhẹ nhàng nhưng đầy hấp dẫn.', 
+            image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=800&h=600&fit=crop' 
+        },
+        6: { 
+            name: 'Salad Caesar', 
+            price: '55.000 VNĐ', 
+            category: 'Salad', 
+            rating: 4.3, 
+            description: 'Salad rau xà lách romaine tươi giòn, sốt Caesar béo ngậy đặc trưng, gà nướng thơm phức, phô mai parmesan bào mỏng và bánh mì nướng giòn. Món salad kinh điển của ẩm thực Mỹ, lựa chọn tuyệt vời cho bữa ăn healthy.', 
+            image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=600&fit=crop' 
+        },
+        7: { 
+            name: 'Nước Ép Cam Tươi', 
+            price: '35.000 VNĐ', 
+            category: 'Đồ uống', 
+            rating: 4.9, 
+            description: 'Nước ép cam tươi 100% từ cam Úc nhập khẩu, không đường, không chất bảo quản. Giàu vitamin C tự nhiên, giúp tăng cường sức đề kháng, làm đẹp da. Thức uống tươi mát lý tưởng cho mọi lúc mọi nơi.', 
+            image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&h=600&fit=crop' 
+        },
+        8: { 
+            name: 'Kem Vani Dâu', 
+            price: '38.000 VNĐ', 
+            category: 'Tráng miệng', 
+            rating: 4.4, 
+            description: 'Kem vani mềm mịn, béo ngậy với sốt dâu tây tươi ngọt ngào được làm từ dâu tây Đà Lạt. Rắc thêm bánh wafer giòn và dâu tây tươi cắt lát. Món tráng miệng hoàn hảo kết thúc bữa ăn ngon miệng.', 
+            image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&h=600&fit=crop' 
+        }
+    };
+
+    // Mock review data theo từng sản phẩm
+    const reviewDatabase = {
+        1: [
+            { author: 'Nguyễn Văn A', rating: 5, text: 'Burger rất ngon! Thịt bò mềm mọng, phô mai tan chảy hấp dẫn. Đáng đồng tiền!' },
+            { author: 'Trần Thị B', rating: 4, text: 'Ngon nhưng hơi nhỏ so với giá tiền. Tuy nhiên vị rất ổn.' }
+        ],
+        2: [
+            { author: 'Lê Văn C', rating: 5, text: 'Pizza tuyệt vời! Vỏ giòn, phô mai kéo sợi, pepperoni thơm ngon. Sẽ ủng hộ tiếp!' },
+            { author: 'Phạm Thị D', rating: 5, text: 'Ngon nhất từ trước đến nay. Giao nhanh, pizza còn nóng.' }
+        ],
+        3: [
+            { author: 'Hoàng Văn E', rating: 5, text: 'Gà giòn rụm, vị cay ngọt vừa phải. Ăn một lần là nhớ!' },
+            { author: 'Đinh Thị F', rating: 4, text: 'Ngon nhưng hơi cay đối với mình. Nhìn chung ok!' }
+        ],
+        4: [
+            { author: 'Vũ Văn G', rating: 5, text: 'Hải sản tươi ngon, pizza đậm đà. Rất đáng thử!' },
+            { author: 'Bùi Thị H', rating: 4, text: 'Pizza ngon nhưng giá hơi cao một chút.' }
+        ],
+        5: [
+            { author: 'Đỗ Văn I', rating: 5, text: 'Gà giòn, burger ngon. Giá cả hợp lý!' },
+            { author: 'Mai Thị K', rating: 4, text: 'Ngon, nhưng muốn nhiều gà hơn nữa.' }
+        ],
+        6: [
+            { author: 'Cao Văn L', rating: 4, text: 'Salad tươi, healthy. Sốt Caesar đậm đà!' },
+            { author: 'Lý Thị M', rating: 4, text: 'Tốt cho sức khỏe, vị ngon. Recommend!' }
+        ],
+        7: [
+            { author: 'Phan Văn N', rating: 5, text: 'Cam tươi ngon, vitamin C cao. Uống mát lạnh!' },
+            { author: 'Tô Thị O', rating: 5, text: 'Tuyệt vời! Không đường nhưng vẫn ngọt tự nhiên.' }
+        ],
+        8: [
+            { author: 'Trương Văn P', rating: 4, text: 'Kem ngon, dâu tươi. Món tráng miệng lý tưởng!' },
+            { author: 'Dương Thị Q', rating: 5, text: 'Kem mềm mịn, sốt dâu thơm ngon. Thích lắm!' }
+        ]
+    };
+
+    let currentProductId = 1;
+    let currentRating = 5;
+    let reviews = [];
+
+    function renderStars(rating) {
+        const fullStars = Math.floor(rating);
+        const halfStar = rating % 1 >= 0.5 ? 1 : 0;
+        const emptyStars = 5 - fullStars - halfStar;
+        return '★'.repeat(fullStars) + (halfStar ? '⯨' : '') + '☆'.repeat(emptyStars);
+    }
+
+    // Load sản phẩm dựa trên URL parameter
+    function loadProductDetails() {
+        const urlParams = new URLSearchParams(window.location.search);
+        currentProductId = parseInt(urlParams.get('id')) || 1;
+        
+        const product = productDatabase[currentProductId];
+
+        if (product) {
+            document.getElementById('productImage').src = product.image;
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productPrice').textContent = product.price;
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('productCategory').textContent = product.category;
+
+            const starsDisplay = renderStars(product.rating);
+            document.getElementById('productRating').innerHTML = `${starsDisplay} (${product.rating})`;
+
+            // Load reviews cho sản phẩm này
+            reviews = reviewDatabase[currentProductId] || [];
+            renderReviews();
+        } else {
+            document.getElementById('productName').textContent = 'Sản phẩm không tồn tại';
+            document.getElementById('productDescription').textContent = 'Thông tin sản phẩm không tìm thấy.';
+        }
+    }
+
+    // Render đánh giá
+    function renderReviews() {
+        const reviewList = document.getElementById('reviewList');
+        reviewList.innerHTML = '';
+
+        if (reviews.length === 0) {
+            reviewList.innerHTML = '<p style="text-align: center; color: #636e72;">Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá sản phẩm này!</p>';
+            return;
+        }
+
+        reviews.forEach(review => {
+            const item = document.createElement('div');
+            item.className = 'review-item';
+
+            const starsDisplay = renderStars(review.rating);
+
+            item.innerHTML = `
+                <div class="review-meta">
+                    <strong>${review.author}</strong>
+                    <span class="rating">${starsDisplay}</span>
+                </div>
+                <p>${review.text}</p>
+            `;
+            reviewList.appendChild(item);
+        });
+    }
+
+    // Mở modal đánh giá
+    function openReviewModal() {
+        document.getElementById('reviewModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Đóng modal
+    function closeReviewModal() {
+        document.getElementById('reviewModal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+        document.getElementById('reviewText').value = '';
+    }
+
+    // Chọn rating
+    function selectRating(rating) {
+        currentRating = rating;
+        const stars = document.querySelectorAll('.star-btn');
+        stars.forEach((star, index) => {
+            if(index < rating) {
+                star.classList.add('active');
+            } else {
+                star.classList.remove('active');
+            }
+        });
+    }
+
+    // Gửi đánh giá
+    function submitReview() {
+        const reviewText = document.getElementById('reviewText').value.trim();
+        
+        if(!reviewText) {
+            alert('⚠️ Vui lòng viết đánh giá trước khi gửi!');
+            return;
+        }
+        
+        if(reviewText.length < 10) {
+            alert('⚠️ Đánh giá phải có ít nhất 10 ký tự!');
+            return;
+        }
+        
+        // Thêm đánh giá mới
+        reviews.unshift({
+            author: 'Bạn',
+            rating: currentRating,
+            text: reviewText
+        });
+        
+        // Cập nhật vào database
+        if (!reviewDatabase[currentProductId]) {
+            reviewDatabase[currentProductId] = [];
+        }
+        reviewDatabase[currentProductId] = reviews;
+        
+        // Render lại
+        renderReviews();
+        
+        // Đóng modal
+        closeReviewModal();
+        
+        // Reset
+        currentRating = 5;
+        selectRating(5);
+        
+        // Thông báo
+        alert('✅ Cảm ơn bạn đã đánh giá! Đánh giá của bạn đã được gửi thành công.');
+    }
+
+    // Đóng modal khi click bên ngoài
+    document.getElementById('reviewModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeReviewModal();
+        }
+    });
+
+    // Load khi trang khởi động
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProductDetails();
+    });
+    </script>
+
+</body>
+</html>

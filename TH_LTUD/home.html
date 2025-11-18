@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Trang chủ - Food Review Blog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fcebeb;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #e76b5a;
+        }
+
+        .brand-logo img {
+            height: 40px; 
+            margin-right: 10px;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-pill {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #636e72;
+            transition: background 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-pill.active, .nav-pill:hover {
+            background-color: #fcebeb;
+            color: #e76b5a;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-section .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e76b5a;
+        }
+
+        .welcome-text {
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #2d3436;
+        }
+
+        /* HERO BANNER */
+        .hero-banner {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 40px;
+            background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=250&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            font-size: 2.5em;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        /* SECTIONS */
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recent-posts-grid, .top-rated-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* POST CARD - Bài viết */
+        .post-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(231, 107, 90, 0.2);
+            border-color: #e76b5a;
+        }
+
+        .post-card .post-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post-info {
+            padding: 18px;
+        }
+
+        .post-info h4 {
+            font-size: 1.2em;
+            color: #2d3436;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .post-info p {
+            font-size: 0.95em;
+            color: #636e72;
+            line-height: 1.5;
+        }
+        
+        /* RATING CARD - Sản phẩm */
+        .rating-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .rating-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(231, 107, 90, 0.2);
+            border-color: #e76b5a;
+        }
+        
+        .rating-card .product-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .rating-info {
+            padding: 18px;
+            text-align: center;
+        }
+
+        .rating-card .stars {
+            color: #ffc107;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .rating-card h4 {
+            font-size: 1.2em;
+            color: #2d3436;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .rating-card p {
+            font-size: 0.9em;
+            color: #636e72;
+            line-height: 1.5;
+        }
+
+        .rating-score {
+            display: inline-block;
+            background: #e76b5a;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-pills {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .banner-content {
+                font-size: 1.8em;
+            }
+
+            .recent-posts-grid, .top-rated-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="brand-logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Food Icon"> 
+                Food Review Blog
+            </div>
+            <div class="nav-pills">
+                <a href="home.html" class="nav-pill active">Trang chủ</a>
+                <a href="menu.html" class="nav-pill">Sản phẩm</a>
+                <a href="notification.html" class="nav-pill">Thông báo</a>
+                <a href="profile.html" class="nav-pill">Hồ sơ</a>
+            </div>
+            <div class="user-section">
+                <span class="welcome-text">Xin chào!</span>
+                <img src="https://ui-avatars.com/api/?name=User&background=e76b5a&color=fff&size=40" alt="User Avatar" class="avatar">
+            </div>
+        </header>
+
+        <div class="hero-banner">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                🍔 MÓN ĂN ĐƯỢC YÊU THÍCH 🍕
+            </div>
+        </div>
+
+        <section class="recent-posts">
+            <h3 class="section-title">📝 Bài viết gần đây</h3>
+            <div class="recent-posts-grid">
+                <div class="post-card" onclick="window.location.href='product.html?id=2'">
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=400&fit=crop" 
+                         alt="Pizza Pepperoni" 
+                         class="post-image">
+                    <div class="post-info">
+                        <h4>🍕 Đánh giá Pizza Pepperoni</h4>
+                        <p>Pizza với xúc xích Ý cao cấp, phô mai kéo sợi tuyệt vời. Vỏ giòn mềm vừa phải!</p>
+                    </div>
+                </div>
+                <div class="post-card" onclick="window.location.href='product.html?id=1'">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop" 
+                         alt="Burger Phô Mai" 
+                         class="post-image">
+                    <div class="post-info">
+                        <h4>🍔 Burger Phô Mai Đặc Biệt</h4>
+                        <p>Thịt bò Úc 100%, phô mai tan chảy, rau tươi giòn. Đáng đồng tiền bát gạo!</p>
+                    </div>
+                </div>
+                <div class="post-card" onclick="window.location.href='product.html?id=6'">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop" 
+                         alt="Salad Caesar" 
+                         class="post-image">
+                    <div class="post-info">
+                        <h4>🥗 Salad Caesar tươi mát</h4>
+                        <p>Rau xà lách tươi, sốt Caesar đặc biệt, thêm gà nướng thơm phức. Healthy và ngon!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="top-rated">
+            <h3 class="section-title">🏆 Đánh giá hàng đầu</h3>
+            <div class="top-rated-grid">
+                <div class="rating-card" onclick="window.location.href='product.html?id=4'">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=320&fit=crop" 
+                         alt="Pizza Hải Sản" 
+                         class="product-img">
+                    <div class="rating-info">
+                        <div class="stars">★★★★☆</div>
+                        <h4>Pizza Hải Sản</h4>
+                        <p>Pizza với tôm, mực, nghêu tươi ngon</p>
+                        <span class="rating-score">⭐ 4.6/5.0</span>
+                    </div>
+                </div>
+                <div class="rating-card" onclick="window.location.href='product.html?id=3'">
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=600&h=320&fit=crop" 
+                         alt="Gà Rán Hàn Quốc" 
+                         class="product-img">
+                    <div class="rating-info">
+                        <div class="stars">★★★★☆</div>
+                        <h4>Gà Rán Giòn Hàn Quốc</h4>
+                        <p>Miếng gà giòn rụm, tẩm ướp gia vị đặc biệt</p>
+                        <span class="rating-score">⭐ 4.7/5.0</span>
+                    </div>
+                </div>
+                <div class="rating-card" onclick="window.location.href='product.html?id=7'">
+                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&h=320&fit=crop" 
+                         alt="Nước Ép Cam" 
+                         class="product-img">
+                    <div class="rating-info">
+                        <div class="stars">★★★★★</div>
+                        <h4>Nước Ép Cam Tươi</h4>
+                        <p>Nước ép cam 100% không đường, giàu vitamin</p>
+                        <span class="rating-score">⭐ 4.9/5.0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
